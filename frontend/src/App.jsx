@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 
 const API = import.meta.env.VITE_API_URL || ''
 const QUICK = [
-  'Kal subah Dr. Sharma se appointment chahiye',
-  'Dr. Patil ki fee kitni hai?',
-  'Kal Dr. Deshmukh ke slots available hain?',
-  'Clinic kab khulta hai?',
+  'I need an appointment with Dr. Sharma tomorrow morning',
+  "What is Dr. Patil's consultation fee?",
+  'Are slots available with Dr. Deshmukh tomorrow?',
+  'What are the clinic timings?',
 ]
 
 async function api(path, opts) {
@@ -23,7 +23,7 @@ export default function App() {
   const [input, setInput] = useState('')
   const [name, setName] = useState('Rahul')
   const [messages, setMessages] = useState([
-    { from: 'agent', text: 'Namaste! Main Voice Mitra hoon — Sharda Clinic ki voice assistant. Hindi, Marathi ya Hinglish me boliye. Appointment book karna hai?' },
+    { from: 'agent', text: 'Namaste. This is Voice Mitra, the voice assistant for Sharda Clinic, Nanded. How can I help you with your appointment today?' },
   ])
   const [latency, setLatency] = useState(null)
   const [proposal, setProposal] = useState(null)
@@ -83,14 +83,14 @@ export default function App() {
       setProposal(r.suggested_slot || r.action || null)
       speak(r.reply)
     } catch {
-      setMessages((m) => [...m, { from: 'agent', text: 'Backend se connect nahi ho raha — pehle backend chalaiye (uvicorn main:app --port 8000).' }])
+      setMessages((m) => [...m, { from: 'agent', text: 'Unable to connect to the backend. Please try again in a moment.' }])
     }
   }
 
   const startMic = () => {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition
     if (!SR) {
-      setNotice('Is browser me mic speech recognition nahi hai — neeche type karke boliye (Demo Mode).')
+      setNotice('Voice recognition is not supported in this browser — please type your request.')
       return
     }
     if (listening) { recogRef.current?.stop(); setListening(false); return }
@@ -128,7 +128,7 @@ export default function App() {
       speak(r.confirmation)
       refresh()
     } else {
-      setNotice(r.error || 'Slot book nahi hua.')
+      setNotice(r.error || 'The slot could not be booked. Please try again.')
     }
   }
 
@@ -152,18 +152,18 @@ export default function App() {
     <div className="shell">
       <header>
         <div>
-          <h1>🎙️ Voice Mitra</h1>
+          <h1>Voice Mitra</h1>
           <p>Clinic front-desk voice agent — Sharda Clinic, Nanded · Team Prompt Panthers</p>
         </div>
         <div className="chips">
-          <span className={`chip ${mode === 'live' ? 'live' : 'demo'}`}>{mode === 'live' ? '● Live — Gemini Live API' : '● Demo Mode — no API key needed'}</span>
-          {latency != null && <span className="chip">⚡ {latency} ms / turn</span>}
+          <span className={`chip ${mode === 'live' ? 'live' : 'demo'}`}>{mode === 'live' ? '● Live — Gemini Live API' : '● Demo Mode'}</span>
+          {latency != null && <span className="chip">Latency: {latency} ms</span>}
         </div>
       </header>
 
       <nav>
-        <button className={view === 'patient' ? 'active' : ''} onClick={() => setView('patient')}>📞 Patient Call</button>
-        <button className={view === 'staff' ? 'active' : ''} onClick={() => { setView('staff'); refresh() }}>🖥️ Staff Dashboard</button>
+        <button className={view === 'patient' ? 'active' : ''} onClick={() => setView('patient')}>Patient Call</button>
+        <button className={view === 'staff' ? 'active' : ''} onClick={() => { setView('staff'); refresh() }}>Staff Dashboard</button>
       </nav>
 
       {notice && <div className="notice" onClick={() => setNotice('')}>{notice} ✕</div>}
@@ -173,8 +173,8 @@ export default function App() {
           <section className="call">
             <div className="status">
               <span className={listening ? 'dot live-dot' : 'dot'} />
-              {listening ? 'Listening…' : 'Ready — mic dabaiye ya type kijiye'}
-              {latency != null && <span className="lat">last reply: {latency} ms</span>}
+              {listening ? 'Listening…' : 'Ready — speak or type your request'}
+              {latency != null && <span className="lat">Last reply: {latency} ms</span>}
             </div>
 
             <div className="transcript">
@@ -188,18 +188,18 @@ export default function App() {
               <div className="slot-card">
                 <strong>{proposal.doctor} · {proposal.date} · {proposal.time}</strong>
                 <span>Fee ₹{proposal.fee}</span>
-                <button onClick={confirmSlot}>✓ Confirm Slot</button>
+                <button onClick={confirmSlot}>Confirm Slot</button>
                 <button className="ghost" onClick={() => setProposal(null)}>Cancel</button>
               </div>
             )}
             {booked && (
-              <div className="booked">✅ Booked — {booked.id} · {booked.doctor} · {booked.date} {booked.time} · ₹{booked.fee}</div>
+              <div className="booked">Booked — {booked.id} · {booked.doctor} · {booked.date} {booked.time} · ₹{booked.fee}</div>
             )}
 
             <div className="controls">
-              <button className="mic" onClick={startMic}>{listening ? '■ Stop' : '🎤 Boliye'}</button>
-              <button onClick={interrupt}>⏸ Interrupt</button>
-              <button className="warn" onClick={handoff}>🙋 Handoff to Human</button>
+              <button className="mic" onClick={startMic}>{listening ? 'Stop' : 'Speak'}</button>
+              <button onClick={interrupt}>Interrupt</button>
+              <button className="warn" onClick={handoff}>Handoff to Human</button>
             </div>
 
             <div className="composer">
@@ -207,12 +207,13 @@ export default function App() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && send()}
-                placeholder="Type in Hinglish — e.g. Kal subah Dr. Sharma se appointment chahiye"
+                placeholder="Type your message…"
               />
               <button onClick={() => send()}>Send</button>
             </div>
 
             <div className="quick">
+              <span className="quick-label">Try an example:</span>
               {QUICK.map((q) => <button key={q} onClick={() => send(q)}>{q}</button>)}
             </div>
 
@@ -222,7 +223,8 @@ export default function App() {
           </section>
 
           <aside className="side">
-            <h3>Doctors — grounded from clinic knowledge</h3>
+            <h3>Doctors</h3>
+            <p className="hint">Information from clinic records.</p>
             {doctors.map((d) => (
               <div key={d.id} className="doc">
                 <strong>{d.name}</strong> — {d.speciality}<br />
@@ -230,21 +232,21 @@ export default function App() {
               </div>
             ))}
             <p className="hint">Timings: 10:00–13:00 &amp; 17:00–20:00 · Sunday closed.<br />
-            Demo mode me typed Hinglish + browser voice reply chalta hai. Live audio ke liye GEMINI_API_KEY chahiye.</p>
+            Demo mode: type your request or use your microphone. Live voice requires a Gemini API key.</p>
           </aside>
         </main>
       ) : (
         <main className="staff">
           <div className="stats">
-            <div><b>{todayCount}</b><span>bookings today</span></div>
-            <div><b>{bookings.filter((b) => b.status === 'booked').length}</b><span>active bookings</span></div>
-            <div><b>{handoffs.length}</b><span>handoffs waiting</span></div>
-            <div><b>{tickets.length}</b><span>open tickets</span></div>
-            <div><b>{latency ?? '—'}</b><span>last latency (ms)</span></div>
+            <div><b>{todayCount}</b><span>Bookings today</span></div>
+            <div><b>{bookings.filter((b) => b.status === 'booked').length}</b><span>Active bookings</span></div>
+            <div><b>{handoffs.length}</b><span>Handoffs waiting</span></div>
+            <div><b>{tickets.length}</b><span>Open tickets</span></div>
+            <div><b>{latency ?? '—'}</b><span>Last latency (ms)</span></div>
           </div>
 
-          <h3>Today's bookings</h3>
-          {bookings.length === 0 && <p className="hint">Abhi koi booking nahi hai — Patient Call se ek book karke dekhiye.</p>}
+          <h3>Today's Bookings</h3>
+          {bookings.length === 0 && <p className="hint">No bookings yet — book one from Patient Call.</p>}
           <table>
             <thead><tr><th>ID</th><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Fee</th><th>Status</th><th></th></tr></thead>
             <tbody>
@@ -264,18 +266,18 @@ export default function App() {
               <details><summary>Transcript</summary><pre>{JSON.stringify(h.transcript, null, 2)}</pre></details>
             </div>
           ))}
-          {handoffs.length === 0 && <p className="hint">Koi handoff nahi hai.</p>}
+          {handoffs.length === 0 && <p className="hint">No handoffs.</p>}
 
           <h3>Tickets</h3>
           {tickets.map((t) => (
             <div key={t.id} className="doc"><strong>{t.id}</strong> — {t.patient_name}: {t.issue} ({t.status})</div>
           ))}
-          {tickets.length === 0 && <p className="hint">Koi ticket nahi hai.</p>}
-          <button onClick={refresh}>↻ Refresh dashboard</button>
+          {tickets.length === 0 && <p className="hint">No tickets.</p>}
+          <button onClick={refresh}>Refresh dashboard</button>
         </main>
       )}
 
-      <footer>Voice Mitra · Hack2Skill Build with Gemini · Prompt Panthers · Demo mode simulates the Live API path — no keys needed.</footer>
+      <footer>Voice Mitra · Hack2Skill Build with Gemini · Team Prompt Panthers</footer>
     </div>
   )
 }

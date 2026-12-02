@@ -33,7 +33,8 @@ button.mic { background: #059669; border-color: #047857; font-size: 16px; paddin
 .controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
 .composer { display: flex; gap: 8px; }
 .composer input, .namelabel input { flex: 1; background: #0f172a; color: #e2e8f0; border: 1px solid #334155; border-radius: 10px; padding: 11px 12px; font-size: 14px; }
-.quick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.quick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; align-items: center; }
+.quick-label { color: #94a3b8; font-size: 13px; }
 .quick button { font-size: 12px; padding: 7px 10px; }
 .namelabel { display: flex; gap: 8px; align-items: center; margin-top: 14px; color: #94a3b8; font-size: 13px; }
 .namelabel input { flex: 0 1 160px; }
