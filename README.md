@@ -3,6 +3,10 @@
 Hack2Skill **"Build with Gemini"** · Team **Prompt Panthers** (leader: Bhaumik Bisht)
 Problem statement: **Customer & Frontline Voice Agents**
 
+**Live demo:** https://voice-mitra-live.netlify.app
+**GitHub:** https://github.com/bhaumikbisht-lab/voice-mitra
+**Backend:** https://voice-mitra-backend.onrender.com (Render, Free plan)
+
 Patients speak Hindi / Marathi / Hinglish; the agent understands intent as
 they speak, checks clinic knowledge (doctors, timings, fees), books a real
 appointment slot in the ledger, and confirms it by voice. It handles
@@ -71,7 +75,7 @@ voice-mitra/
   and browser mic permission; demo mode uses typed input + browser speech
   synthesis instead. The `/ws/live` proxy is implemented and falls back to
   demo handling if the Live session fails.
-- No deployment yet (deck suggests Netlify frontend + Render backend).
+- Deployed: frontend on Netlify (https://voice-mitra-live.netlify.app), backend on Render (https://voice-mitra-backend.onrender.com). Render Free plan sleeps after inactivity — the first call can take up to ~50 s to wake.
 - No Postgres — JSON ledger is the hackathon prototype store, as the deck says.
 - Idea-form submission on Hack2Skill (deck v2 re-upload + Submit) is a
   separate step from this prototype and is still pending.
