@@ -1,0 +1,22 @@
+# Secrets — never commit these
+.env
+
+# Node
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# Runtime ledger — starts empty on every fresh deploy; never commit test data
+backend/ledger.json

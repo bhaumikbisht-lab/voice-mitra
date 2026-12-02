@@ -1,0 +1,20 @@
+# Render Blueprint for the Voice Mitra backend (FastAPI).
+# Deploy: Render dashboard -> New -> Blueprint -> select the voice-mitra repo.
+# Expected service URL: https://voice-mitra-backend.onrender.com
+# (if that name is taken, Render will give a different URL — use the real
+# URL in frontend/public/_redirects and in the Netlify check below).
+# GEMINI_API_KEY is intentionally NOT in this file: set it in the Render
+# dashboard (Environment tab). Without it the app runs in demo mode.
+
+services:
+  - type: web
+    name: voice-mitra-backend
+    env: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    plan: free
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false

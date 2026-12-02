@@ -1,0 +1,50 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; background: #0f172a; color: #e2e8f0; }
+.shell { max-width: 1080px; margin: 0 auto; padding: 20px; }
+header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+header h1 { margin: 0; font-size: 28px; }
+header p { margin: 4px 0 0; color: #94a3b8; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { background: #1e293b; border: 1px solid #334155; padding: 6px 12px; border-radius: 999px; font-size: 13px; }
+.chip.demo { color: #fbbf24; border-color: #92400e; }
+.chip.live { color: #4ade80; border-color: #166534; }
+nav { display: flex; gap: 8px; margin: 18px 0; }
+nav button, button { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; border-radius: 10px; padding: 10px 16px; cursor: pointer; font-size: 14px; }
+nav button.active, button:hover { background: #0ea5e9; border-color: #0ea5e9; color: #fff; }
+button.ghost { background: transparent; }
+button.warn { background: #7c2d12; border-color: #9a3412; }
+button.mic { background: #059669; border-color: #047857; font-size: 16px; padding: 12px 22px; }
+.notice { background: #451a03; border: 1px solid #92400e; padding: 10px 14px; border-radius: 10px; margin-bottom: 12px; cursor: pointer; }
+.patient { display: grid; grid-template-columns: 1.8fr 1fr; gap: 16px; }
+@media (max-width: 760px) { .patient { grid-template-columns: 1fr; } }
+.call, .side, .staff { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 16px; }
+.status { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.dot { width: 12px; height: 12px; border-radius: 50%; background: #64748b; display: inline-block; }
+.live-dot { background: #ef4444; animation: pulse 1s infinite; }
+@keyframes pulse { 50% { opacity: .4; } }
+.lat { margin-left: auto; font-size: 13px; color: #4ade80; font-weight: 400; }
+.transcript { height: 320px; overflow-y: auto; margin: 14px 0; display: flex; flex-direction: column; gap: 8px; }
+.bubble { max-width: 85%; padding: 10px 14px; border-radius: 14px; line-height: 1.45; }
+.bubble.user { align-self: flex-end; background: #0369a1; color: #fff; }
+.bubble.agent { align-self: flex-start; background: #334155; }
+.slot-card { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; background: #14532d; border: 1px solid #166534; padding: 12px; border-radius: 10px; margin-bottom: 12px; }
+.slot-card button { background: #16a34a; border-color: #15803d; }
+.booked { background: #14532d; padding: 10px 14px; border-radius: 10px; margin-bottom: 12px; }
+.controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.composer { display: flex; gap: 8px; }
+.composer input, .namelabel input { flex: 1; background: #0f172a; color: #e2e8f0; border: 1px solid #334155; border-radius: 10px; padding: 11px 12px; font-size: 14px; }
+.quick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.quick button { font-size: 12px; padding: 7px 10px; }
+.namelabel { display: flex; gap: 8px; align-items: center; margin-top: 14px; color: #94a3b8; font-size: 13px; }
+.namelabel input { flex: 0 1 160px; }
+.side h3, .staff h3 { margin-top: 0; }
+.doc { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; font-size: 14px; line-height: 1.5; }
+.hint { color: #94a3b8; font-size: 13px; line-height: 1.6; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.stats div { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 12px; text-align: center; }
+.stats b { display: block; font-size: 26px; }
+.stats span { color: #94a3b8; font-size: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 16px; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #334155; }
+details pre { white-space: pre-wrap; font-size: 12px; }
+footer { color: #64748b; font-size: 12px; text-align: center; margin-top: 18px; }

@@ -1,0 +1,13 @@
+# Netlify settings for the Voice Mitra frontend (React + Vite).
+# Deploy: Netlify dashboard -> Add new site -> Import an existing project
+# -> GitHub -> bhaumikbisht-lab/voice-mitra. These settings are picked up
+# automatically. The /api proxy itself lives in frontend/public/_redirects
+# (Vite copies public/ into dist/ at build time).
+
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
