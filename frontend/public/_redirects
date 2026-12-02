@@ -1,8 +1,10 @@
 # Proxy API calls to the Render backend (same-origin /api, no CORS issues).
-# Expected backend URL: https://voice-mitra-backend.onrender.com
-# VERIFY after the Render deploy: if Render gave a different URL, update
-# the line below to the real one and push again — Netlify rebuilds on push.
-/api/*  https://voice-mitra-backend.onrender.com/:splat  200
+# Backend endpoints live under /api/... on Render, so the /api prefix must
+# be preserved: /api/chat -> https://voice-mitra-backend.onrender.com/api/chat
+# (the old rule stripped /api and every call 404'd).
+# Also proxy /health, which the frontend calls directly.
+/api/*  https://voice-mitra-backend.onrender.com/api/:splat  200
+/health  https://voice-mitra-backend.onrender.com/health  200
 
 # SPA fallback (single-page app: serve index.html for any other path).
 /*  /index.html  200
